@@ -1,3 +1,4 @@
+// اختبارات المشروع · smoke.cjs
 // Run with: node tests/smoke.cjs
 // Exercises classic scripts in page order with a minimal DOM stub.
 const fs = require("node:fs");
@@ -6,18 +7,21 @@ const vm = require("node:vm");
 const assert = require("node:assert/strict");
 const root = path.resolve(__dirname, "..");
 
+// يحمل سكربتات الصفحة في بيئة اختبار مبسطة
 function openPage(file) {
   const html = fs.readFileSync(path.join(root, file), "utf8");
   const page = html.match(/data-page="([^"]+)"/)[1];
   const elements = new Map();
+  // ينشئ عنصر DOM بديلًا للاختبار
   function element() {
     return {
       innerHTML: "", textContent: "", className: "", dataset: {},
-      classList: { contains: () => false, toggle: () => {} },
-      querySelector: () => element(), querySelectorAll: () => [],
-      addEventListener: () => {}, setAttribute: () => {}, before: () => {}, focus: () => {}
+      classList: { contains: /* ينفّذ الإجراء contains */ () => false, toggle: /* ينفّذ الإجراء toggle */ () => {} },
+      querySelector: /* ينفّذ الإجراء querySelector */ () => element(), querySelectorAll: /* ينفّذ الإجراء querySelectorAll */ () => [],
+      addEventListener: /* ينفّذ الإجراء addEventListener */ () => {}, setAttribute: /* ينفّذ الإجراء setAttribute */ () => {}, before: /* ينفّذ الإجراء before */ () => {}, focus: /* ينفّذ الإجراء focus */ () => {}
     };
   }
+  // ينفّذ الإجراء get
   function get(selector) {
     if (!elements.has(selector)) elements.set(selector, element());
     return elements.get(selector);
@@ -25,18 +29,18 @@ function openPage(file) {
   const storage = new Map();
   const document = {
     body: { dataset: { page } }, activeElement: null,
-    querySelector: get, querySelectorAll: () => [],
-    getElementById: id => get("#" + id), createElement: element,
-    addEventListener: () => {}
+    querySelector: get, querySelectorAll: /* ينفّذ الإجراء querySelectorAll */ () => [],
+    getElementById: /* ينفّذ الإجراء getElementById */ id => get("#" + id), createElement: element,
+    addEventListener: /* ينفّذ الإجراء addEventListener */ () => {}
   };
   const context = vm.createContext({
     document, location: { pathname: "/ArtCanvas/" + file, search: "" },
     localStorage: {
-      getItem: key => storage.get(key) || null,
-      setItem: (key, value) => storage.set(key, value)
+      getItem: /* ينفّذ الإجراء getItem */ key => storage.get(key) || null,
+      setItem: /* ينفّذ الإجراء setItem */ (key, value) => storage.set(key, value)
     },
-    URLSearchParams, console, confirm: () => true, alert: () => {},
-    setTimeout: () => 1, clearTimeout: () => {}
+    URLSearchParams, console, confirm: /* ينفّذ الإجراء confirm */ () => true, alert: /* ينفّذ الإجراء alert */ () => {},
+    setTimeout: /* ينفّذ الإجراء setTimeout */ () => 1, clearTimeout: /* ينفّذ الإجراء clearTimeout */ () => {}
   });
   context.window = context;
   for (const match of html.matchAll(/<script src="([^"]+)"><\/script>/g)) {
@@ -44,10 +48,10 @@ function openPage(file) {
     vm.runInContext(script, context, { filename: match[1] });
   }
   assert.ok(get("#app").innerHTML.length > 10, file + " should render");
-  return { context, run: source => vm.runInContext(source, context) };
+  return { context, run: /* يشغّل عملية Git في المجلد المحدد */ source => vm.runInContext(source, context) };
 }
 
-for (const file of fs.readdirSync(root).filter(name => name.endsWith(".html"))) {
+for (const file of fs.readdirSync(root).filter(/* يحتفظ بالعناصر المطابقة للشرط */ name => name.endsWith(".html"))) {
   openPage(file);
   console.log("OK", file);
 }

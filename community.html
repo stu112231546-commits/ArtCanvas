@@ -1,60 +1,108 @@
 <!DOCTYPE html>
+<!-- شرح: تحديد لغة المستند واتجاه الكتابة -->
 <html lang="ar" dir="rtl">
+<!-- شرح: بيانات المستند وملفات التنسيق -->
 <head>
+<!-- شرح: ترميز النصوص UTF-8 -->
 <meta charset="UTF-8">
+<!-- شرح: ضبط العرض على الأجهزة المختلفة -->
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- شرح: عنوان الصفحة في المتصفح -->
 <title>المجتمع — ArtCanvas</title>
+<!-- شرح: أيقونة علامة التبويب -->
 <link rel="icon" href="img/art.png">
+<!-- شرح: تحميل ملف التنسيق -->
 <link rel="stylesheet" href="css/style.css">
+<!-- شرح: تحميل ملف التنسيق -->
 <link rel="stylesheet" href="css/theme.css">
 </head>
+<!-- شرح: محتوى الصفحة وتحديد نوعها -->
 <body data-page="community">
+<!-- شرح: تجاوز التنقل للوصول إلى المحتوى -->
 <a class="skip-link" href="#app">تجاوز إلى المحتوى</a>
+<!-- شرح: رأس الموقع -->
 <header class="site-header">
+  <!-- شرح: ترتيب عناصر رأس الموقع -->
   <div class="header-inner">
+    <!-- شرح: الشعار ورابط الرئيسية -->
     <a class="logo" href="index.html"><img src="img/art.png" alt="">ArtCanvas</a>
+    <!-- شرح: زر فتح قائمة التنقل على الشاشات الصغيرة -->
     <button id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">القائمة</button>
+    <!-- شرح: قائمة التنقل بين الصفحات -->
     <nav id="site-nav" aria-label="التنقل الرئيسي">
+      <!-- شرح: رابط صفحة الرئيسية -->
       <a href="index.html">الرئيسية</a>
+      <!-- شرح: رابط صفحة المعرض -->
       <a href="gallery.html">المعرض</a>
+      <!-- شرح: رابط صفحة الفنانون -->
       <a href="artists.html">الفنانون</a>
+      <!-- شرح: رابط صفحة المتجر -->
       <a href="store.html">المتجر</a>
+      <!-- شرح: رابط صفحة الأدوات -->
       <a href="kit.html">المستشار</a>
+      <!-- شرح: رابط صفحة المجتمع -->
       <a href="community.html">المجتمع</a>
+      <!-- شرح: رابط صفحة الملف الشخصي -->
       <a href="me.html">مكتبتي</a>
+      <!-- شرح: رابط صفحة الإدارة -->
       <a href="admin.html">الإدارة</a>
     </nav>
+    <!-- شرح: نموذج البحث وإرسال الاستعلام -->
     <form class="header-search" action="search.html" method="get" role="search">
+      <!-- شرح: حقل إدخال البحث -->
       <input name="q" type="search" placeholder="ابحث في الموقع" aria-label="ابحث في الموقع">
+      <!-- شرح: زر تنفيذ الإجراء -->
       <button type="submit">بحث</button>
     </form>
+    <!-- شرح: رابط السلة وعدد عناصرها -->
     <a class="cartbtn" href="cart.html" aria-label="سلة التسوق">
       <img src="img/shopping-cart.png" alt=""><span id="cb">0</span>
     </a>
   </div>
 </header>
+<!-- شرح: موضع عرض المحتوى الذي تنشئه JavaScript -->
 <main id="app" tabindex="-1"></main>
+<!-- شرح: تذييل الموقع -->
 <footer class="site-footer">
+  <!-- شرح: ترتيب محتويات التذييل -->
   <div class="footer-inner">
+    <!-- شرح: نص التذييل -->
     <span>ArtCanvas · Studio &amp; Canvas Artistic</span>
+    <!-- شرح: رابط صفحة المجتمع -->
     <a href="community.html">مجتمع الفنانين</a>
+    <!-- شرح: رابط صفحة الإدارة -->
     <a href="admin.html">لوحة الإدارة المحلية</a>
   </div>
 </footer>
+<!-- شرح: موضع النافذة الحوارية ورسائل الحالة -->
 <div id="modal"></div><div id="toast"></div>
+<!-- شرح: تحميل وحدة البيانات الابتدائية -->
 <script src="js/data.js"></script>
+<!-- شرح: تحميل وحدة الدوال المشتركة والتخزين المحلي -->
 <script src="js/core.js"></script>
+<!-- شرح: تحميل وحدة عرض الأعمال الفنية -->
 <script src="js/art.js"></script>
+<!-- شرح: تحميل وحدة تحديد الصفحة وعرضها -->
 <script src="js/router.js"></script>
+<!-- شرح: تحميل وحدة محتوى الرئيسية -->
 <script src="js/home.js"></script>
+<!-- شرح: تحميل وحدة المعرض -->
 <script src="js/gallery.js"></script>
+<!-- شرح: تحميل وحدة صفحات الفنانين -->
 <script src="js/artists.js"></script>
+<!-- شرح: تحميل وحدة المتجر والسلة -->
 <script src="js/store.js"></script>
+<!-- شرح: تحميل وحدة البحث -->
 <script src="js/search.js"></script>
+<!-- شرح: تحميل وحدة المشاركات والتفاعل -->
 <script src="js/community.js"></script>
+<!-- شرح: تحميل وحدة الأدوات -->
 <script src="js/kit.js"></script>
+<!-- شرح: تحميل وحدة المجموعات الشخصية -->
 <script src="js/library.js"></script>
+<!-- شرح: تحميل وحدة الإدارة -->
 <script src="js/admin.js"></script>
+<!-- شرح: تحميل وحدة تشغيل الواجهة وربط الأحداث -->
 <script src="js/main.js"></script>
 </body>
 </html>

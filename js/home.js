@@ -1,4 +1,6 @@
+// وحدة من وحدات ArtCanvas · home.js
 // Curated landing page. All artwork and counts come from the local catalog.
+// يبني الصفحة الرئيسية وأقسامها
 V.home = () => {
   const sections = [
     ["gallery", "art_basic.jpg", "المعرض الفني", "تصفح الأعمال واكتشف تفاصيلها"],
@@ -31,7 +33,7 @@ V.home = () => {
     </section>
     <section class="home-section">
       <div class="section-heading"><div><p class="eyebrow">اكتشف</p><h2>أقسام الموقع</h2></div></div>
-      <div class="tiles">${sections.map(([page, image, title, description]) => `
+      <div class="tiles">${sections.map(/* يحوّل كل عنصر إلى قيمة جديدة */ ([page, image, title, description]) => `
         <a class="tile" href="${page}.html">
           <img src="img/${image}" alt="" loading="lazy">
           <div><b>${title}</b><small>${description}</small></div>

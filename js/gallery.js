@@ -1,8 +1,11 @@
+// وحدة من وحدات ArtCanvas · gallery.js
 // Gallery cards, filters and artwork details.
+// يعرض صورة العمل أو الرسم البديل
 function im(work) {
   return work.img ? `<img src="img/${esc(work.img)}" alt="${esc(work.title)}" loading="lazy">`
     : art(work.id, work.col, work.cat);
 }
+// يبني بطاقة العمل الفني
 function wc(work) {
   return `<article class="card">
     <button class="art" type="button" data-a="work" data-i="${Number(work.id)}"
@@ -13,8 +16,9 @@ function wc(work) {
     </div>
   </article>`;
 }
+// يعرض الأعمال المطابقة لمرشحات المعرض
 V.gallery = () => {
-  const works = DB.works.filter(work =>
+  const works = DB.works.filter(/* يحتفظ بالعناصر المطابقة للشرط */ work =>
     (!F.cat || work.cat === F.cat) && (!F.sch || work.school === F.sch) &&
     (!F.col || work.col === F.col) && (!F.art || work.artist === F.art) &&
     (!F.q || matchesText(work.title + " " + work.artist, F.q)) &&
@@ -31,6 +35,7 @@ V.gallery = () => {
     <div class="grid">${works.map(wc).join("") || "<p>لا نتائج مطابقة.</p>"}</div>`;
 };
 
+// يفتح تفاصيل العمل الفني وأدواته
 act.work = id => {
   const work = W(id);
   if (!work) return;
@@ -48,20 +53,23 @@ act.work = id => {
         <button class="btn alt" data-a="card" data-i="${work.id}">طباعة البطاقة</button>
       </div>
       <h4>أدوات مرتبطة بالعمل</h4>
-      ${work.tools.map(Pr).filter(Boolean).map(product => `<div class="row">
+      ${work.tools.map(Pr).filter(Boolean).map(/* يحوّل كل عنصر إلى قيمة جديدة */ product => `<div class="row">
         <span>${esc(product.name)}</span><b>${m(product.price)}</b>
         <button class="btn" data-a="add" data-i="${product.id}">أضف</button>
       </div>`).join("") || "<p>لا أدوات مرتبطة.</p>"}
     </div>
   </div>`);
 };
+// يغيّر درجة تكبير الصورة
 function zs(value) { $("#zi").style.transform = "scale(" + value + ")"; }
+// يضبط مركز التكبير وفق موضع المؤشر
 function zm(event) {
   const rect = event.currentTarget.getBoundingClientRect();
   $("#zi").style.transformOrigin =
     ((event.clientX - rect.left) / rect.width * 100) + "% " +
     ((event.clientY - rect.top) / rect.height * 100) + "%";
 }
+// يحفظ العمل في المجموعة المختارة
 act.fav = id => {
   const name = prompt("اسم المجموعة: " + Object.keys(DB.colls).join("، "), "مفضلتي")?.trim();
   if (!name || name.length > 80 || ["__proto__", "constructor", "prototype"].includes(name)) return;
@@ -69,6 +77,7 @@ act.fav = id => {
   if (!DB.colls[name].includes(Number(id))) DB.colls[name].push(Number(id));
   save(); toast("تم الحفظ في المجموعة");
 };
+// يفتح معاينة العمل على جدار افتراضي
 act.wall = id => {
   const work = W(id);
   if (!work) return;
@@ -84,11 +93,13 @@ act.wall = id => {
     <small>عرض الجدار التقديري 250 سم.</small>`);
   wu();
 };
+// يحدّث لون الجدار وإضاءته وحجم العمل
 function wu() {
   $("#wall").style.background = `radial-gradient(circle at 50% 15%,rgba(255,255,255,.4),transparent 60%),${$("#wc").value}`;
   $("#wall").style.filter = `brightness(${$("#wl").value}%)`;
   $("#pic").style.width = $("#ws").value / 250 * 100 + "%";
 }
+// يفتح بطاقة العمل للطباعة أو الحفظ PDF
 act.card = id => {
   const work = W(id);
   if (!work) return;
@@ -102,5 +113,5 @@ act.card = id => {
     </head><body><h1>${esc(work.title)}</h1>${image}<h3>${esc(work.artist)} · ${Number(work.year)}</h3>
     <p>${esc(work.cat)} · ${esc(work.school)}</p><small>ArtCanvas</small></body></html>`);
   printWindow.document.close();
-  setTimeout(() => printWindow.print(), 400);
+  setTimeout(/* ينفّذ الإجراء بعد المهلة */ () => printWindow.print(), 400);
 };

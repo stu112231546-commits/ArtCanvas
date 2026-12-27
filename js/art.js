@@ -1,15 +1,19 @@
+// وحدة من وحدات ArtCanvas · art.js
 // Deterministic SVG artwork for catalog entries without a photograph.
+// ينشئ سلسلة أرقام شبه عشوائية قابلة للتكرار
 function randomSequence(seed) {
-  return () => {
+  return /* ينفّذ دالة مساعدة في js/art.js ضمن randomSequence */ () => {
     seed = seed * 16807 % 2147483647;
     return seed / 2147483647;
   };
 }
 
+// يرسم صورة SVG بديلة حسب اللون والنوع والمعرّف
 function art(seed, color, category) {
   const id = Number(seed) || 1;
   const random = randomSequence(id * 97 + 13);
   const palette = Object.hasOwn(PAL, color) ? PAL[color] : PAL["رمادي"];
+  // يختار لونًا من لوحة الألوان باستخدام المولّد
   const pickColor = () => palette[Math.floor(random() * palette.length)];
   const shapeCounts = { "ألوان مائية": 14, "رسم رقمي": 22, "فن تجريدي": 18 };
   const background = category === "فحم ورصاص" ? "#e8e6e1" : palette[category === "ألوان مائية" ? 3 : 0];

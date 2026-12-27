@@ -1,4 +1,5 @@
 /* Base elements and shared components. Visual identity is defined in theme.css. */
+/* شرح: متغيرات الألوان والظلال المشتركة للمحدد :root */
 :root {
   --bg: #faf7f2;
   --ink: #2b2622;
@@ -7,7 +8,9 @@
   --card: #fff;
   --ln: #e6dfd3;
 }
+/* شرح: تنسيق العناصر وحالاتها للمحدد * */
 * { box-sizing: border-box; }
+/* شرح: الخط والخصائص العامة للصفحة للمحدد body */
 body {
   margin: 0;
   background: var(--bg);
@@ -15,23 +18,36 @@ body {
   font-family: Tahoma, "Segoe UI", Arial, sans-serif;
   line-height: 1.7;
 }
+/* شرح: رأس الصفحة للمحدد header */
 header { position: sticky; top: 0; z-index: 5; }
+/* شرح: رأس الصفحة للمحدد header a, .tile */
 header a, .tile { text-decoration: none; }
+/* شرح: شعار الموقع للمحدد .logo, .cartbtn */
 .logo, .cartbtn { display: flex; align-items: center; gap: 6px; }
+/* شرح: شعار الموقع للمحدد .logo */
 .logo { font-weight: 700; }
+/* شرح: عرض سلة التسوق للمحدد .cartbtn img */
 .cartbtn img { width: 22px; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد main */
 main { margin: auto; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد h1, h2, h3, h4 */
 h1, h2, h3, h4 { line-height: 1.5; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد h2 */
 h2 { border-right: 5px solid var(--gd); padding-right: 10px; }
+/* شرح: الأزرار وحالاتها للمحدد button, input, select, textarea */
 button, input, select, textarea { font: inherit; }
+/* شرح: الأزرار وحالاتها للمحدد button */
 button { cursor: pointer; }
+/* شرح: الأزرار وحالاتها للمحدد button:disabled */
 button:disabled { cursor: not-allowed; opacity: .55; }
+/* شرح: حقول الإدخال للمحدد input, select, textarea */
 input, select, textarea {
   padding: 8px 10px;
   border: 1px solid var(--ln);
   border-radius: 8px;
   background: white;
 }
+/* شرح: الأزرار وحالاتها للمحدد .btn */
 .btn {
   display: inline-block;
   padding: 8px 16px;
@@ -41,7 +57,9 @@ input, select, textarea {
   color: white;
   text-decoration: none;
 }
+/* شرح: الأزرار وحالاتها للمحدد .btn.alt */
 .btn.alt { background: white; border-color: var(--ac); color: var(--ac); }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .ic, .x */
 .ic, .x {
   display: inline-grid;
   place-items: center;
@@ -52,23 +70,31 @@ input, select, textarea {
   width: 36px;
   height: 36px;
 }
+/* شرح: توزيع العناصر في شبكة للمحدد .grid, .tiles */
 .grid, .tiles {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
   gap: 16px;
   margin: 16px 0;
 }
+/* شرح: بطاقات المحتوى للمحدد .card, .tile */
 .card, .tile {
   background: var(--card);
   border: 1px solid var(--ln);
   border-radius: 14px;
   overflow: hidden;
 }
+/* شرح: بطاقات المحتوى للمحدد .card */
 .card { display: flex; flex-direction: column; }
+/* شرح: بطاقات المحتوى للمحدد .card.pad */
 .card.pad { padding: 14px; }
+/* شرح: بطاقات المحتوى للمحدد .card h4 */
 .card h4 { margin: 8px 12px 0; }
+/* شرح: بطاقات المحتوى للمحدد .card p, .card small */
 .card p, .card small { margin: 0 12px; color: #625e68; }
+/* شرح: بطاقات المحتوى للمحدد .card.pad h4, .card.pad p, .card.pad small */
 .card.pad h4, .card.pad p, .card.pad small { margin-right: 0; margin-left: 0; }
+/* شرح: بطاقات المحتوى للمحدد .card .art */
 .card .art {
   display: block;
   width: 100%;
@@ -78,7 +104,9 @@ input, select, textarea {
   aspect-ratio: 4 / 5;
   overflow: hidden;
 }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .art img, .art svg */
 .art img, .art svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .row */
 .row {
   display: flex;
   justify-content: space-between;
@@ -87,7 +115,9 @@ input, select, textarea {
   gap: 8px;
   padding: 8px 12px;
 }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .pad .row */
 .pad .row { padding: 8px 0; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .bar */
 .bar {
   display: flex;
   flex-wrap: wrap;
@@ -95,7 +125,9 @@ input, select, textarea {
   gap: 10px;
   margin: 12px 0;
 }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .bar label */
 .bar label { display: flex; flex-direction: column; gap: 3px; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .av */
 .av {
   width: 64px;
   height: 64px;
@@ -107,36 +139,67 @@ input, select, textarea {
   font-size: 1.6rem;
   margin-bottom: 6px;
 }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .av img */
 .av img { width: 100%; height: 100%; object-fit: cover; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .pi */
 .pi { background: #f3ede2; border-radius: 8px; text-align: center; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .pi img */
 .pi img { width: 100%; height: 170px; object-fit: contain; padding: 8px; }
+/* شرح: الجداول للمحدد table */
 table { width: 100%; border-collapse: collapse; background: white; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد th, td */
 th, td { border: 1px solid var(--ln); padding: 8px 10px; text-align: right; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد th */
 th { background: #f3ede2; }
+/* شرح: حقول الإدخال للمحدد td input[type="number"] */
 td input[type="number"] { width: 90px; }
+/* شرح: النافذة الحوارية للمحدد #modal */
 #modal { display: none; position: fixed; inset: 0; background: rgb(0 0 0 / 60%); z-index: 20; overflow: auto; padding: 20px; }
+/* شرح: النافذة الحوارية للمحدد #modal.open */
 #modal.open { display: block; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .mb */
 .mb { background: white; max-width: 900px; margin: auto; border-radius: 16px; padding: 28px; position: relative; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .x */
 .x { position: absolute; left: 10px; top: 10px; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .two */
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .zoom */
 .zoom { overflow: hidden; height: 430px; background: #17151c; border-radius: 10px; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .zoom #zi */
 .zoom #zi { height: 100%; transition: transform .1s; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .zoom img, .zoom svg */
 .zoom img, .zoom svg { width: 100%; height: 100%; object-fit: contain; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .story */
 .story { background: #f8f3ea; border-radius: 8px; padding: 8px 12px; margin: 8px 0; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .story p */
 .story p { margin: 4px 0; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .story .aw */
 .story .aw { float: left; width: 110px; border-radius: 6px; margin: 0 10px 4px 0; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .story::after */
 .story::after { content: ""; display: block; clear: both; }
+/* شرح: وسوم الاختيار للمحدد .chip */
 .chip { display: inline-block; background: #f3ede2; border-radius: 20px; padding: 3px 12px; margin: 2px; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .wall */
 .wall { position: relative; height: 340px; border-radius: 8px; overflow: hidden; border: 1px solid var(--ln); }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .pic */
 .pic { position: absolute; top: 14%; left: 50%; transform: translateX(-50%); box-shadow: 0 8px 18px rgb(0 0 0 / 40%); border: 6px solid #3b2a1a; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .pic img, .pic svg */
 .pic img, .pic svg { width: 100%; display: block; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .sofa */
 .sofa { position: absolute; bottom: 0; left: 20%; width: 60%; height: 26%; background: #5d6b7a; border-radius: 30px 30px 0 0; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .cm */
 .cm { font-size: .9rem; border-top: 1px dashed var(--ln); margin: 0 12px; padding: 4px 0; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .post-image */
 .post-image { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+/* شرح: النماذج وحقول الإدخال للمحدد .comment-form input */
 .comment-form input { flex: 1; min-width: 80px; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .kpi */
 .kpi { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .kpi div */
 .kpi div { background: white; border: 1px solid var(--ln); border-radius: 10px; padding: 14px; text-align: center; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .kpi b */
 .kpi b { display: block; font-size: 1.6rem; color: var(--ac); }
+/* شرح: رسائل الحالة المؤقتة للمحدد #toast */
 #toast {
   position: fixed;
   bottom: 20px;
@@ -151,6 +214,9 @@ td input[type="number"] { width: 90px; }
   transition: opacity .2s;
   z-index: 30;
 }
+/* شرح: رسائل الحالة المؤقتة للمحدد #toast.show */
 #toast.show { opacity: 1; }
+/* شرح: تذييل الصفحة للمحدد footer */
 footer { text-align: center; color: #625e68; font-size: .9rem; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد s */
 s { color: #68636d; font-size: .85em; }

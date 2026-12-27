@@ -1,3 +1,4 @@
+/* شرح: متغيرات الألوان والظلال المشتركة للمحدد :root */
 :root {
   --bg: #f7f4ee;
   --ink: #262336;
@@ -8,6 +9,7 @@
   --muted: #625e68;
   --shadow: 0 8px 26px rgb(38 35 54 / 8%);
 }
+/* شرح: رابط تجاوز التنقل للمحدد .skip-link */
 .skip-link {
   position: absolute;
   top: -80px;
@@ -18,13 +20,16 @@
   padding: 8px 14px;
   border-radius: 8px;
 }
+/* شرح: رابط تجاوز التنقل للمحدد .skip-link:focus */
 .skip-link:focus { top: 8px; }
 
+/* شرح: الخط والخصائص العامة للصفحة للمحدد body */
 body {
   font-family: Tahoma, "Segoe UI", Arial, sans-serif;
   line-height: 1.8;
 }
 
+/* شرح: رأس الصفحة للمحدد header.site-header */
 header.site-header {
   display: block;
   padding: 0;
@@ -32,6 +37,7 @@ header.site-header {
   box-shadow: 0 2px 12px rgb(0 0 0 / 12%);
 }
 
+/* شرح: رأس الصفحة للمحدد .header-inner */
 .header-inner {
   max-width: 1280px;
   margin: auto;
@@ -41,6 +47,7 @@ header.site-header {
   gap: 18px;
 }
 
+/* شرح: رأس الصفحة للمحدد .site-header .logo */
 .site-header .logo {
   direction: ltr;
   flex-shrink: 0;
@@ -51,20 +58,26 @@ header.site-header {
   gap: 9px;
 }
 
+/* شرح: رأس الصفحة للمحدد .site-header .logo img */
 .site-header .logo img { width: 36px; height: 36px; }
+/* شرح: رأس الصفحة للمحدد .site-header nav */
 .site-header nav { gap: 4px; align-items: center; }
+/* شرح: رأس الصفحة للمحدد .site-header nav a */
 .site-header nav a {
   color: #f3edf6;
   padding: 6px 9px;
   font-size: .92rem;
   border-radius: 8px;
 }
+/* شرح: رأس الصفحة للمحدد .site-header nav a:hover, .site-header nav a[aria-current="page"] */
 .site-header nav a:hover,
 .site-header nav a[aria-current="page"] {
   background: #51425e;
   color: #fff;
 }
+/* شرح: رأس الصفحة للمحدد .header-search */
 .header-search { display: flex; align-items: center; gap: 6px; }
+/* شرح: رأس الصفحة للمحدد .header-search input */
 .header-search input {
   width: 150px;
   min-width: 0;
@@ -73,7 +86,9 @@ header.site-header {
   color: white;
   border-radius: 9px;
 }
+/* شرح: رأس الصفحة للمحدد .header-search input::placeholder */
 .header-search input::placeholder { color: #d3cad9; }
+/* شرح: رأس الصفحة للمحدد .header-search button, #menu-toggle */
 .header-search button, #menu-toggle {
   border: 1px solid #6d6279;
   background: #383247;
@@ -83,15 +98,19 @@ header.site-header {
   cursor: pointer;
   font: inherit;
 }
+/* شرح: قائمة التنقل للمحدد #menu-toggle */
 #menu-toggle { display: none; }
+/* شرح: رأس الصفحة للمحدد .site-header .cartbtn */
 .site-header .cartbtn { background: #51425e; padding: 6px 10px; }
 
+/* شرح: تنسيق العناصر وحالاتها للمحدد main */
 main {
   max-width: 1240px;
   padding: 30px 24px 48px;
   min-height: 65vh;
 }
 
+/* شرح: تنسيق العناصر وحالاتها للمحدد .feature */
 .feature {
   display: grid;
   grid-template-columns: 1.1fr .9fr;
@@ -103,6 +122,7 @@ main {
   padding: clamp(24px, 4vw, 56px);
   overflow: hidden;
 }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .eyebrow */
 .eyebrow {
   margin: 0 0 4px;
   color: var(--gd);
@@ -110,7 +130,9 @@ main {
   font-weight: 700;
   letter-spacing: .02em;
 }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .feature .eyebrow */
 .feature .eyebrow { color: #f3c988; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .eyebrow span */
 .eyebrow span {
   display: inline-block;
   width: 20px;
@@ -119,16 +141,22 @@ main {
   vertical-align: middle;
   margin-left: 6px;
 }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .feature h1 */
 .feature h1 {
   font-size: clamp(2.2rem, 4.5vw, 4rem);
   letter-spacing: -.035em;
   line-height: 1.35;
   margin: 8px 0 12px;
 }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .feature-description */
 .feature-description { color: #e0d7e5; max-width: 540px; margin: 0 0 22px; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .feature-actions */
 .feature-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+/* شرح: الأزرار وحالاتها للمحدد .feature .btn */
 .feature .btn { background: #f0c687; color: #30243a; font-weight: 700; }
+/* شرح: الأزرار وحالاتها للمحدد .feature .btn.alt */
 .feature .btn.alt { background: transparent; color: #fff; border: 1px solid #a798b1; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .feature-stats */
 .feature-stats {
   display: flex;
   flex-wrap: wrap;
@@ -137,9 +165,13 @@ main {
   margin-top: 28px;
   padding-top: 16px;
 }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .feature-stats div */
 .feature-stats div { display: flex; flex-direction: column; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .feature-stats strong */
 .feature-stats strong { color: #f3c988; font-size: 1.4rem; line-height: 1.3; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .feature-stats span */
 .feature-stats span { font-size: .8rem; color: #e0d7e5; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .feature-art */
 .feature-art {
   position: relative;
   padding: 9px;
@@ -148,6 +180,7 @@ main {
   border-radius: 16px;
   box-shadow: 0 18px 35px rgb(0 0 0 / 25%);
 }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .feature-art img */
 .feature-art img {
   display: block;
   width: 100%;
@@ -155,6 +188,7 @@ main {
   object-fit: cover;
   border-radius: 9px;
 }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .art-caption */
 .art-caption {
   display: block;
   padding: 5px 3px 0;
@@ -163,23 +197,33 @@ main {
   direction: ltr;
   text-align: center;
 }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .home-section */
 .home-section { margin-top: 38px; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .page-heading */
 .page-heading { margin-bottom: 20px; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .page-heading h2 */
 .page-heading h2 { margin: 0; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .page-heading > p:last-child */
 .page-heading > p:last-child { color: var(--muted); margin: 6px 0 0; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .backup-panel */
 .backup-panel { margin-bottom: 24px; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .section-heading */
 .section-heading {
   display: flex;
   align-items: end;
   justify-content: space-between;
   gap: 12px;
 }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .section-heading h2 */
 .section-heading h2 { margin: 0; border: 0; padding: 0; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .text-link */
 .text-link { color: var(--ac); font-weight: 700; text-decoration: none; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .tiles */
 .tiles {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .tile */
 .tile {
   position: relative;
   display: flex;
@@ -190,6 +234,7 @@ main {
   text-align: right;
   box-shadow: 0 3px 10px rgb(38 35 54 / 4%);
 }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .tile img */
 .tile img {
   flex: 0 0 72px;
   width: 72px;
@@ -197,32 +242,50 @@ main {
   object-fit: cover;
   margin: 0;
 }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .tile b, .tile small */
 .tile b, .tile small { display: block; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .tile small */
 .tile small { color: var(--muted); line-height: 1.5; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .tile-arrow */
 .tile-arrow { margin-right: auto; color: var(--ac); }
+/* شرح: بطاقات المحتوى للمحدد .card, .tile */
 .card, .tile { transition: box-shadow .18s, border-color .18s; }
+/* شرح: بطاقات المحتوى للمحدد .card:hover, .tile:hover */
 .card:hover, .tile:hover { box-shadow: var(--shadow); border-color: #bca9c4; }
+/* شرح: بطاقات المحتوى للمحدد .card */
 .card { background: var(--card); }
+/* شرح: بطاقات المحتوى للمحدد .card .art img */
 .card .art img { transition: transform .2s; }
+/* شرح: بطاقات المحتوى للمحدد .card .art */
 .card .art { overflow: hidden; }
+/* شرح: بطاقات المحتوى للمحدد .card .art:hover img */
 .card .art:hover img { transform: scale(1.035); }
+/* شرح: الأزرار وحالاتها للمحدد .btn */
 .btn { border-radius: 9px; }
+/* شرح: الأزرار وحالاتها للمحدد .btn.alt */
 .btn.alt { color: var(--ac); }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .bar */
 .bar {
   background: var(--card);
   border: 1px solid var(--ln);
   padding: 12px;
   border-radius: 12px;
 }
+/* شرح: حقول الإدخال للمحدد input, select, textarea */
 input, select, textarea { max-width: 100%; color: var(--ink); }
+/* شرح: تنسيق العناصر وحالاتها للمحدد :focus-visible */
 :focus-visible { outline: 3px solid #9a5cbd; outline-offset: 3px; }
+/* شرح: الأزرار وحالاتها للمحدد button, a, select */
 button, a, select { touch-action: manipulation; }
+/* شرح: تنسيق العناصر وحالاتها للمحدد .mb */
 .mb { box-shadow: 0 16px 50px rgb(0 0 0 / 22%); }
+/* شرح: تذييل الصفحة للمحدد .site-footer */
 .site-footer {
   border-top: 1px solid var(--ln);
   background: #eee8df;
   padding: 24px;
 }
+/* شرح: تذييل الصفحة للمحدد .footer-inner */
 .footer-inner {
   max-width: 1192px;
   margin: auto;
@@ -232,31 +295,55 @@ button, a, select { touch-action: manipulation; }
   flex-wrap: wrap;
   gap: 12px;
 }
+/* شرح: تذييل الصفحة للمحدد .footer-inner a */
 .footer-inner a { color: var(--ac); }
 
+/* شرح: تعديل التصميم حسب حجم الشاشة */
 @media (max-width: 1050px) {
+  /* شرح: رأس الصفحة للمحدد .header-inner */
   .header-inner { flex-wrap: wrap; gap: 10px; }
+  /* شرح: قائمة التنقل للمحدد #menu-toggle */
   #menu-toggle { display: inline-block; margin-right: auto; }
+  /* شرح: رأس الصفحة للمحدد .site-header nav */
   .site-header nav { display: none; order: 5; flex-basis: 100%; }
+  /* شرح: رأس الصفحة للمحدد .site-header nav.expanded */
   .site-header nav.expanded { display: flex; }
+  /* شرح: رأس الصفحة للمحدد .header-search input */
   .header-search input { width: 130px; }
 }
+/* شرح: تعديل التصميم حسب حجم الشاشة */
 @media (max-width: 720px) {
+  /* شرح: تنسيق العناصر وحالاتها للمحدد main */
   main { padding: 18px 14px 32px; }
+  /* شرح: رأس الصفحة للمحدد .header-inner */
   .header-inner { padding: 9px 14px; }
+  /* شرح: تنسيق العناصر وحالاتها للمحدد .feature */
   .feature { grid-template-columns: 1fr; gap: 20px; border-radius: 16px; }
+  /* شرح: تنسيق العناصر وحالاتها للمحدد .feature-art img */
   .feature-art img { height: 220px; }
+  /* شرح: تنسيق العناصر وحالاتها للمحدد .tiles */
   .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  /* شرح: تنسيق العناصر وحالاتها للمحدد .tile */
   .tile { flex-direction: column; align-items: start; gap: 6px; }
+  /* شرح: تنسيق العناصر وحالاتها للمحدد .tile img */
   .tile img { width: 100%; height: 90px; flex-basis: auto; }
+  /* شرح: تنسيق العناصر وحالاتها للمحدد .tile-arrow */
   .tile-arrow { display: none; }
+  /* شرح: رأس الصفحة للمحدد .header-search */
   .header-search { order: 4; flex: 1 1 100%; }
+  /* شرح: رأس الصفحة للمحدد .header-search input */
   .header-search input { flex: 1; width: auto; }
+  /* شرح: توزيع العناصر في شبكة للمحدد .grid */
   .grid { grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: 10px; }
+  /* شرح: تنسيق العناصر وحالاتها للمحدد .two */
   .two { grid-template-columns: 1fr; }
+  /* شرح: تنسيق العناصر وحالاتها للمحدد .zoom */
   .zoom { height: 280px; }
+  /* شرح: الجداول للمحدد table */
   table { display: block; overflow-x: auto; }
 }
+/* شرح: تعديل التصميم حسب حجم الشاشة */
 @media (prefers-reduced-motion: reduce) {
+  /* شرح: تنسيق العناصر وحالاتها للمحدد *, *::before, *::after */
   *, *::before, *::after { transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }

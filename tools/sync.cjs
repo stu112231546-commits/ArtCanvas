@@ -1,3 +1,4 @@
+// أدوات تطوير المشروع · sync.cjs
 // Opt-in Git synchronization for the ArtCanvas repository.
 // Run: node tools/sync.cjs --watch
 const { spawnSync } = require("node:child_process");
@@ -7,6 +8,7 @@ const path = require("node:path");
 const repository = "https://github.com/stu112231546-commits/ArtCanvas.git";
 const root = path.resolve(__dirname, "..");
 
+// يشغّل أمر Git ويتحقق من نتيجة التنفيذ
 function git(directory, args, acceptable = [0]) {
   const result = spawnSync("git", ["-C", directory, ...args], {
     encoding: "utf8", timeout: 90000, windowsHide: true
@@ -17,12 +19,15 @@ function git(directory, args, acceptable = [0]) {
   return { code: result.status, output: result.stdout || "" };
 }
 
+// يحصر المزامنة في أنواع ملفات المشروع المسموح بها
 function allowedFile(file) {
   return /^(?:[a-zA-Z0-9_-]+\.html|artcanvas-data\.json|README\.md)$/.test(file) ||
     /^(?:css\/[a-zA-Z0-9_-]+\.css|js\/[a-zA-Z0-9_-]+\.js|img\/[a-zA-Z0-9_-]+\.(?:jpg|jpeg|png|webp|gif)|(?:tests|tools)\/[a-zA-Z0-9_-]+\.cjs)$/i.test(file);
 }
 
+// ينفذ دورة مزامنة مع فحص الفرع والتعارضات
 function syncOnce(directory = root, expectedRemote = repository, executeGit = git) {
+  // يشغّل عملية Git في المجلد المحدد
   const run = (args, acceptable) => executeGit(directory, args, acceptable);
   const branch = run(["branch", "--show-current"]).output.trim();
   if (branch !== "main") throw new Error("المزامنة متاحة لفرع main فقط.");
@@ -32,8 +37,8 @@ function syncOnce(directory = root, expectedRemote = repository, executeGit = gi
     throw new Error("توجد ملفات مجهزة للالتزام. أكملها أو ألغِ تجهيزها في GitHub Desktop أولًا.");
   }
   const changes = run(["status", "--porcelain=v1", "-z", "--no-renames", "--untracked-files=all"])
-    .output.split("\0").filter(Boolean).map(entry => entry.slice(3));
-  const unexpected = changes.filter(file => !allowedFile(file));
+    .output.split("\0").filter(Boolean).map(/* يحوّل كل عنصر إلى قيمة جديدة ضمن syncOnce */ entry => entry.slice(3));
+  const unexpected = changes.filter(/* يحتفظ بالعناصر المطابقة للشرط ضمن syncOnce */ file => !allowedFile(file));
   if (unexpected.length) throw new Error("توجد ملفات خارج نطاق الموقع. راجعها في GitHub Desktop قبل المزامنة.");
 
   run(["fetch", "origin", "main"]);
@@ -59,6 +64,7 @@ function syncOnce(directory = root, expectedRemote = repository, executeGit = gi
   return "المستودع متزامن.";
 }
 
+// يدير دورة المزامنة والقفل والمراقبة
 async function main() {
   const watch = process.argv.includes("--watch");
   if (!watch && !process.argv.includes("--once")) {
@@ -73,6 +79,7 @@ async function main() {
   } catch {
     throw new Error("توجد عملية مزامنة أخرى أو ملف قفل قديم داخل مجلد Git.");
   }
+  // يحرر قفل المزامنة عند انتهاء العملية
   const release = () => {
     if (lock === undefined) return;
     fs.closeSync(lock);
@@ -80,8 +87,8 @@ async function main() {
     fs.unlinkSync(lockPath);
   };
   process.on("exit", release);
-  process.on("SIGINT", () => process.exit(0));
-  process.on("SIGTERM", () => process.exit(0));
+  process.on("SIGINT", /* يعالج حدث انتهاء العملية ضمن main */ () => process.exit(0));
+  process.on("SIGTERM", /* يعالج حدث انتهاء العملية ضمن main */ () => process.exit(0));
   let last = "";
   do {
     try {
@@ -94,12 +101,12 @@ async function main() {
       last = message;
       if (!watch) process.exitCode = 1;
     }
-    if (watch) await new Promise(resolve => setTimeout(resolve, 30000));
+    if (watch) await new Promise(/* يدير اكتمال العملية غير المتزامنة ضمن main */ resolve => setTimeout(resolve, 30000));
   } while (watch);
   release();
 }
 
 if (require.main === module) {
-  main().catch(error => { console.error(error.message); process.exitCode = 1; });
+  main().catch(/* يعالج فشل العملية غير المتزامنة */ error => { console.error(error.message); process.exitCode = 1; });
 }
 module.exports = { syncOnce, allowedFile };
