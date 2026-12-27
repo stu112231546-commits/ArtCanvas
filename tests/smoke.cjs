@@ -1,0 +1,81 @@
+// Run with: node tests/smoke.cjs
+// Exercises classic scripts in page order with a minimal DOM stub.
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const assert = require("node:assert/strict");
+const root = path.resolve(__dirname, "..");
+
+function openPage(file) {
+  const html = fs.readFileSync(path.join(root, file), "utf8");
+  const page = html.match(/data-page="([^"]+)"/)[1];
+  const elements = new Map();
+  function element() {
+    return {
+      innerHTML: "", textContent: "", className: "", dataset: {},
+      classList: { contains: () => false, toggle: () => {} },
+      querySelector: () => element(), querySelectorAll: () => [],
+      addEventListener: () => {}, setAttribute: () => {}, before: () => {}, focus: () => {}
+    };
+  }
+  function get(selector) {
+    if (!elements.has(selector)) elements.set(selector, element());
+    return elements.get(selector);
+  }
+  const storage = new Map();
+  const document = {
+    body: { dataset: { page } }, activeElement: null,
+    querySelector: get, querySelectorAll: () => [],
+    getElementById: id => get("#" + id), createElement: element,
+    addEventListener: () => {}
+  };
+  const context = vm.createContext({
+    document, location: { pathname: "/ArtCanvas/" + file, search: "" },
+    localStorage: {
+      getItem: key => storage.get(key) || null,
+      setItem: (key, value) => storage.set(key, value)
+    },
+    URLSearchParams, console, confirm: () => true, alert: () => {},
+    setTimeout: () => 1, clearTimeout: () => {}
+  });
+  context.window = context;
+  for (const match of html.matchAll(/<script src="([^"]+)"><\/script>/g)) {
+    const script = fs.readFileSync(path.join(root, match[1]), "utf8");
+    vm.runInContext(script, context, { filename: match[1] });
+  }
+  assert.ok(get("#app").innerHTML.length > 10, file + " should render");
+  return { context, run: source => vm.runInContext(source, context) };
+}
+
+for (const file of fs.readdirSync(root).filter(name => name.endsWith(".html"))) {
+  openPage(file);
+  console.log("OK", file);
+}
+const store = openPage("store.html");
+store.run("act.add(1)");
+assert.equal(store.run("DB.cart[1]"), 1);
+store.run("act.qty('1:1')");
+assert.equal(store.run("DB.cart[1]"), 2);
+store.run("act.buy()");
+assert.equal(store.run("DB.orders.length"), 1);
+assert.equal(store.run("DB.products[0].stock"), 23);
+const community = openPage("community.html");
+community.run("DB.comm.push({id: 42, n: 'test', t: 'test', img: '', likes: 0, cm: []}); act.like(42)");
+assert.equal(community.run("DB.comm[0].likes"), 1);
+community.run("act.deletePost(42)");
+assert.equal(community.run("DB.comm.length"), 0);
+const admin = openPage("admin.html");
+assert.equal(admin.run("validBackup(DB)"), true);
+assert.equal(admin.run("validBackup({ works: [] })"), false);
+assert.equal(admin.run("matchesText('أمواج الصفاء', 'امواج')"), true);
+admin.run("act.artist(1); act.work(1)");
+for (const tab of ["stats", "works", "artists", "products", "orders"]) {
+  admin.run(`act.adminTab("${tab}")`);
+}
+console.log("OK cart, checkout, community and admin");
+
+const catalog = JSON.parse(fs.readFileSync(path.join(root, "artcanvas-data.json"), "utf8"));
+for (const item of [...catalog.works, ...catalog.artists, ...catalog.products]) {
+  if (item.img) assert.ok(fs.existsSync(path.join(root, "img", item.img)), "Missing image: " + item.img);
+}
+console.log("OK catalog images");
