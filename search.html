@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نتائج البحث — ArtCanvas</title>
+<link rel="icon" href="img/art.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="search">
+<header>
+  <a class="logo" href="index.html"><img src="img/art.png" alt="">ArtCanvas</a>
+  <nav><a href="index.html">الرئيسية</a><a href="gallery.html">المعرض</a><a href="artists.html">الفنانون</a><a href="store.html">المتجر</a><a href="kit.html">المستشار</a><a href="community.html">المجتمع</a><a href="me.html">مكتبتي</a><a href="admin.html">الإدارة</a></nav>
+  <input id="gs" placeholder="ابحث عن لوحة أو فنان أو أداة... (Enter)" onkeydown="if(event.key=='Enter')location.href='search.html?q='+encodeURIComponent(this.value)">
+  <a class="cartbtn" href="cart.html"><img src="img/shopping-cart.png" alt="السلة"><span id="cb">0</span></a>
+</header>
+<main id="app"></main>
+<footer id="contact"><div class="contact"><img src="img/instagram.png" alt="Instagram"><img src="img/phone-call.png" alt="هاتف"><img src="img/mail.png" alt="بريد"></div>مشروع التخرج — برمجة الويب · ArtCanvas (Studio &amp; Canvas Artistic)</footer>
+<div id="modal"></div><div id="toast"></div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+<script src="js/community-delete.js"></script>
+</body>
+</html>
