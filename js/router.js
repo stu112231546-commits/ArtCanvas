@@ -1,2 +1,13 @@
-function render(){const r=document.body.dataset.page;$('#app').innerHTML=(V[r]||V.home)();$('#cb').textContent=Object.values(DB.cart).reduce((a,b)=>a+b,0)}
-document.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(t&&act[t.dataset.a])act[t.dataset.a](t.dataset.i,t)});
+// Page modules register views in V and actions in act.
+function render() {
+  const page = document.body.dataset.page;
+  const view = Object.hasOwn(V, page) ? V[page] : V.home;
+  $("#app").innerHTML = view();
+  $("#cb").textContent = Object.values(DB.cart).reduce((sum, quantity) => sum + Number(quantity), 0);
+}
+
+document.addEventListener("click", event => {
+  const target = event.target.closest("[data-a]");
+  if (!target || !Object.hasOwn(act, target.dataset.a)) return;
+  act[target.dataset.a](target.dataset.i, target);
+});

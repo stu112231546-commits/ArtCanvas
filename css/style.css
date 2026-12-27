@@ -69,7 +69,15 @@ input, select, textarea {
 .card h4 { margin: 8px 12px 0; }
 .card p, .card small { margin: 0 12px; color: #625e68; }
 .card.pad h4, .card.pad p, .card.pad small { margin-right: 0; margin-left: 0; }
-.card .art { cursor: pointer; aspect-ratio: 4 / 5; overflow: hidden; }
+.card .art {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  cursor: pointer;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+}
 .art img, .art svg { width: 100%; height: 100%; object-fit: cover; display: block; }
 .row {
   display: flex;

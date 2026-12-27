@@ -5,7 +5,8 @@ function im(work) {
 }
 function wc(work) {
   return `<article class="card">
-    <div class="art" data-a="work" data-i="${Number(work.id)}">${im(work)}</div>
+    <button class="art" type="button" data-a="work" data-i="${Number(work.id)}"
+      aria-label="عرض تفاصيل ${esc(work.title)}">${im(work)}</button>
     <h4>${esc(work.title)}</h4><p>${esc(work.artist)} · ${esc(work.cat)}</p>
     <div class="row"><b>${m(work.price)}</b><span>${stars(work.rate)}</span>
       <button class="ic" data-a="fav" data-i="${Number(work.id)}" aria-label="حفظ في مجموعة">♥</button>

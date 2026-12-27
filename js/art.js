@@ -1,11 +1,46 @@
-const rnd=s=>()=>(s=s*16807%2147483647)/2147483647;
-function art(seed,col,cat){const r=rnd(seed*97+13),P=PAL[col]||PAL['رمادي'],c=()=>P[r()*P.length|0];
- let s=`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><filter id="b${seed}"><feGaussianBlur stdDeviation="9"/></filter></defs><rect width="400" height="300" fill="${cat=='فحم ورصاص'?'#e8e6e1':P[cat=='ألوان مائية'?3:0]}"/>`;
- const n={'ألوان مائية':14,'رسم رقمي':22,'فن تجريدي':18}[cat]||40;
- for(let i=0;i<n;i++){const x=r()*400,y=r()*300,k=c();
-  if(cat=='ألوان مائية')s+=`<circle cx="${x}" cy="${y}" r="${40+r()*60}" fill="${k}" opacity=".45" filter="url(#b${seed})"/>`;
-  else if(cat=='رسم رقمي')s+=`<polygon points="${x},${y} ${x+r()*120},${y+r()*60} ${x+r()*60-30},${y+r()*120}" fill="${k}" opacity=".8"/>`;
-  else if(cat=='فن تجريدي')s+=r()<.5?`<rect x="${x}" y="${y}" width="${20+r()*120}" height="${20+r()*90}" fill="${k}" opacity=".85"/>`:`<circle cx="${x}" cy="${y}" r="${10+r()*50}" fill="${k}" opacity=".85"/>`;
-  else if(cat=='فحم ورصاص')s+=`<path d="M${x} ${y}q${r()*80-40} ${r()*80-40} ${r()*120-60} ${r()*60-30}" stroke="#333" stroke-width="${.5+r()*3}" fill="none" opacity=".5"/>`;
-  else s+=`<path d="M${x} ${y}q${r()*60} ${r()*40-20} ${r()*90} ${r()*30-15}" stroke="${k}" stroke-width="${6+r()*10}" stroke-linecap="round" fill="none" opacity=".9"/>`;}
- return s+'</svg>'}
+// Deterministic SVG artwork for catalog entries without a photograph.
+function randomSequence(seed) {
+  return () => {
+    seed = seed * 16807 % 2147483647;
+    return seed / 2147483647;
+  };
+}
+
+function art(seed, color, category) {
+  const id = Number(seed) || 1;
+  const random = randomSequence(id * 97 + 13);
+  const palette = Object.hasOwn(PAL, color) ? PAL[color] : PAL["رمادي"];
+  const pickColor = () => palette[Math.floor(random() * palette.length)];
+  const shapeCounts = { "ألوان مائية": 14, "رسم رقمي": 22, "فن تجريدي": 18 };
+  const background = category === "فحم ورصاص" ? "#e8e6e1" : palette[category === "ألوان مائية" ? 3 : 0];
+  const shapes = [
+    `<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+      <defs><filter id="blur-${id}"><feGaussianBlur stdDeviation="9"/></filter></defs>
+      <rect width="400" height="300" fill="${background}"/>`
+  ];
+
+  for (let index = 0; index < (shapeCounts[category] || 40); index++) {
+    const x = random() * 400;
+    const y = random() * 300;
+    const fill = pickColor();
+    if (category === "ألوان مائية") {
+      shapes.push(`<circle cx="${x}" cy="${y}" r="${40 + random() * 60}"
+        fill="${fill}" opacity=".45" filter="url(#blur-${id})"/>`);
+    } else if (category === "رسم رقمي") {
+      shapes.push(`<polygon points="${x},${y} ${x + random() * 120},${y + random() * 60}
+        ${x + random() * 60 - 30},${y + random() * 120}" fill="${fill}" opacity=".8"/>`);
+    } else if (category === "فن تجريدي") {
+      shapes.push(random() < .5
+        ? `<rect x="${x}" y="${y}" width="${20 + random() * 120}" height="${20 + random() * 90}" fill="${fill}" opacity=".85"/>`
+        : `<circle cx="${x}" cy="${y}" r="${10 + random() * 50}" fill="${fill}" opacity=".85"/>`);
+    } else if (category === "فحم ورصاص") {
+      shapes.push(`<path d="M${x} ${y}q${random() * 80 - 40} ${random() * 80 - 40}
+        ${random() * 120 - 60} ${random() * 60 - 30}" stroke="#333" stroke-width="${.5 + random() * 3}" fill="none" opacity=".5"/>`);
+    } else {
+      shapes.push(`<path d="M${x} ${y}q${random() * 60} ${random() * 40 - 20}
+        ${random() * 90} ${random() * 30 - 15}" stroke="${fill}" stroke-width="${6 + random() * 10}"
+        stroke-linecap="round" fill="none" opacity=".9"/>`);
+    }
+  }
+  return shapes.join("") + "</svg>";
+}
