@@ -21,7 +21,7 @@ function git(directory, args, acceptable = [0]) {
 
 // يحصر المزامنة في أنواع ملفات المشروع المسموح بها
 function allowedFile(file) {
-  return /^(?:[a-zA-Z0-9_-]+\.html|artcanvas-data\.json|README\.md)$/.test(file) ||
+  return /^(?:[a-zA-Z0-9_-]+\.html|artcanvas-data\.json|README\.md|tools\/owner-controls\.js)$/.test(file) ||
     /^(?:css\/[a-zA-Z0-9_-]+\.css|js\/[a-zA-Z0-9_-]+\.js|img\/[a-zA-Z0-9_-]+\.(?:jpg|jpeg|png|webp|gif)|(?:tests|tools)\/[a-zA-Z0-9_-]+\.cjs)$/i.test(file);
 }
 

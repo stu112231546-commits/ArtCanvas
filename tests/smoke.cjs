@@ -6,10 +6,11 @@ const path = require("node:path");
 const vm = require("node:vm");
 const assert = require("node:assert/strict");
 const root = path.resolve(__dirname, "..");
+const { ownerPage } = require("../tools/owner-admin.cjs");
 
 // يحمل سكربتات الصفحة في بيئة اختبار مبسطة
 function openPage(file) {
-  const html = fs.readFileSync(path.join(root, file), "utf8");
+  const html = file === "owner" ? ownerPage(root) : fs.readFileSync(path.join(root, file), "utf8");
   const page = html.match(/data-page="([^"]+)"/)[1];
   const elements = new Map();
   // ينشئ عنصر DOM بديلًا للاختبار
@@ -44,6 +45,7 @@ function openPage(file) {
   });
   context.window = context;
   for (const match of html.matchAll(/<script src="([^"]+)"><\/script>/g)) {
+    if (match[1] === "tools/owner-controls.js") continue;
     const script = fs.readFileSync(path.join(root, match[1]), "utf8");
     vm.runInContext(script, context, { filename: match[1] });
   }
@@ -68,7 +70,7 @@ community.run("DB.comm.push({id: 42, n: 'test', t: 'test', img: '', likes: 0, cm
 assert.equal(community.run("DB.comm[0].likes"), 1);
 community.run("act.deletePost(42)");
 assert.equal(community.run("DB.comm.length"), 0);
-const admin = openPage("admin.html");
+const admin = openPage("owner");
 assert.equal(admin.run("validBackup(DB)"), true);
 assert.equal(admin.run("validBackup({ works: [] })"), false);
 assert.equal(admin.run("matchesText('أمواج الصفاء', 'امواج')"), true);

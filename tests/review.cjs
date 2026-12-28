@@ -8,7 +8,7 @@ const root = path.resolve(__dirname, "..");
 const pages = fs.readdirSync(root).filter(/* يحتفظ بالعناصر المطابقة للشرط */ file => file.endsWith(".html"));
 const requiredScripts = [
   "data", "core", "art", "router", "home", "gallery", "artists", "store",
-  "search", "community", "kit", "library", "admin", "main"
+  "search", "community", "kit", "library", "main"
 ];
 
 for (const page of pages) {
@@ -26,7 +26,7 @@ for (const page of pages) {
   const scripts = [...html.matchAll(/<script src="js\/([^"]+)\.js"><\/script>/g)]
     .map(/* يحوّل كل عنصر إلى قيمة جديدة */ match => match[1]);
   assert.deepEqual(scripts.filter(/* يحتفظ بالعناصر المطابقة للشرط */ script => script !== "backup"), requiredScripts, page + " script order");
-  assert.equal(scripts.includes("backup"), page === "admin.html", page + " backup script");
+  assert.ok(!scripts.includes("admin") && !scripts.includes("backup"), page + " private tools");
 }
 
 const dataScript = fs.readFileSync(path.join(root, "js/data.js"), "utf8");
