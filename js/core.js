@@ -21,9 +21,9 @@ function loadData() {
   try {
     const stored = JSON.parse(localStorage.getItem(LS) || "null");
     if (stored && Array.isArray(stored.works) && Array.isArray(stored.artists) &&
-        Array.isArray(stored.products) && Array.isArray(stored.orders) &&
-        Array.isArray(stored.comm) && stored.cart && stored.colls &&
-        Array.isArray(stored.follows) && Array.isArray(stored.pw)) return stored;
+      Array.isArray(stored.products) && Array.isArray(stored.orders) &&
+      Array.isArray(stored.comm) && stored.cart && stored.colls &&
+      Array.isArray(stored.follows) && Array.isArray(stored.pw)) return stored;
   } catch (error) {
     console.warn("تعذر قراءة البيانات المحلية", error);
   }
@@ -77,7 +77,7 @@ function toast(message) {
   element.textContent = message;
   element.className = "show";
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(/* ينفّذ الإجراء بعد المهلة ضمن toast */ () => { element.className = ""; }, 2200);
+  toastTimer = setTimeout(/* ينفّذ الإجراء بعد المهلة ضمن toast */() => { element.className = ""; }, 2200);
 }
 
 let previousFocus;

@@ -61,13 +61,13 @@ act.pw = id => {
 
 // يعرض السلة والكميات والإجمالي
 V.cart = () => {
-  const items = Object.entries(DB.cart).map(/* يحوّل كل عنصر إلى قيمة جديدة */ ([id, quantity]) => [Pr(id), quantity]).filter(/* يحتفظ بالعناصر المطابقة للشرط */ ([product]) => product);
-  const total = items.reduce(/* يجمع القيم في نتيجة واحدة */ (sum, [product, quantity]) => sum + product.price * quantity, 0);
+  const items = Object.entries(DB.cart).map(/* يحوّل كل عنصر إلى قيمة جديدة */([id, quantity]) => [Pr(id), quantity]).filter(/* يحتفظ بالعناصر المطابقة للشرط */([product]) => product);
+  const total = items.reduce(/* يجمع القيم في نتيجة واحدة */(sum, [product, quantity]) => sum + product.price * quantity, 0);
   if (!items.length) return "<h2>سلة التسوق</h2><p>السلة فارغة.</p><a class='btn' href='store.html'>تصفح المتجر</a>";
   return `
     <h2>سلة التسوق</h2>
     <table><thead><tr><th>المنتج</th><th>الكمية</th><th>الإجمالي</th><th>إجراء</th></tr></thead>
-      <tbody>${items.map(/* يحوّل كل عنصر إلى قيمة جديدة */ ([product, quantity]) => `<tr>
+      <tbody>${items.map(/* يحوّل كل عنصر إلى قيمة جديدة */([product, quantity]) => `<tr>
         <td><img src="img/${esc(product.img)}" width="44" alt=""> ${esc(product.name)}</td>
         <td><button class="ic" data-a="qty" data-i="${product.id}:-1" aria-label="إنقاص">−</button>
           ${Number(quantity)} <button class="ic" data-a="qty" data-i="${product.id}:1" aria-label="زيادة">+</button></td>
@@ -93,7 +93,7 @@ act.qty = value => {
 act.removeItem = id => { delete DB.cart[id]; save(); render(); };
 // يسجل طلبًا تجريبيًا ويحدّث المخزون
 act.buy = () => {
-  const items = Object.entries(DB.cart).map(/* يحوّل كل عنصر إلى قيمة جديدة */ ([id, quantity]) => {
+  const items = Object.entries(DB.cart).map(/* يحوّل كل عنصر إلى قيمة جديدة */([id, quantity]) => {
     const product = Pr(id);
     return product && Number.isInteger(quantity) && quantity > 0
       ? { id: Number(id), name: product.name, q: quantity, price: product.price } : null;
@@ -104,7 +104,7 @@ act.buy = () => {
   items.forEach(/* ينفّذ الإجراء لكل عنصر */ item => { Pr(item.id).stock -= item.q; });
   DB.orders.unshift({
     id: "ORD-" + Date.now(), date: new Date().toLocaleDateString("ar"),
-    items, total: items.reduce(/* يجمع القيم في نتيجة واحدة */ (sum, item) => sum + item.price * item.q, 0), status: "قيد المراجعة"
+    items, total: items.reduce(/* يجمع القيم في نتيجة واحدة */(sum, item) => sum + item.price * item.q, 0), status: "قيد المراجعة"
   });
   DB.cart = {};
   save(); render(); toast("تم تسجيل الطلب");

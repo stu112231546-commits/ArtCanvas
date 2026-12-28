@@ -33,7 +33,7 @@ V.home = () => {
     </section>
     <section class="home-section">
       <div class="section-heading"><div><p class="eyebrow">اكتشف</p><h2>أقسام الموقع</h2></div></div>
-      <div class="tiles">${sections.map(/* يحوّل كل عنصر إلى قيمة جديدة */ ([page, image, title, description]) => `
+      <div class="tiles">${sections.map(/* يحوّل كل عنصر إلى قيمة جديدة */([page, image, title, description]) => `
         <a class="tile" href="${page}.html">
           <img src="img/${image}" alt="" loading="lazy">
           <div><b>${title}</b><small>${description}</small></div>

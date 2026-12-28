@@ -21,7 +21,9 @@
   border-radius: 8px;
 }
 /* شرح: رابط تجاوز التنقل للمحدد .skip-link:focus */
-.skip-link:focus { top: 8px; }
+.skip-link:focus {
+  top: 8px;
+}
 
 /* شرح: الخط والخصائص العامة للصفحة للمحدد body */
 body {
@@ -59,9 +61,15 @@ header.site-header {
 }
 
 /* شرح: رأس الصفحة للمحدد .site-header .logo img */
-.site-header .logo img { width: 36px; height: 36px; }
+.site-header .logo img {
+  width: 36px;
+  height: 36px;
+}
 /* شرح: رأس الصفحة للمحدد .site-header nav */
-.site-header nav { gap: 4px; align-items: center; }
+.site-header nav {
+  gap: 4px;
+  align-items: center;
+}
 /* شرح: رأس الصفحة للمحدد .site-header nav a */
 .site-header nav a {
   color: #f3edf6;
@@ -76,7 +84,11 @@ header.site-header {
   color: #fff;
 }
 /* شرح: رأس الصفحة للمحدد .header-search */
-.header-search { display: flex; align-items: center; gap: 6px; }
+.header-search {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
 /* شرح: رأس الصفحة للمحدد .header-search input */
 .header-search input {
   width: 150px;
@@ -87,7 +99,9 @@ header.site-header {
   border-radius: 9px;
 }
 /* شرح: رأس الصفحة للمحدد .header-search input::placeholder */
-.header-search input::placeholder { color: #d3cad9; }
+.header-search input::placeholder {
+  color: #d3cad9;
+}
 /* شرح: رأس الصفحة للمحدد .header-search button, #menu-toggle */
 .header-search button, #menu-toggle {
   border: 1px solid #6d6279;
@@ -99,9 +113,14 @@ header.site-header {
   font: inherit;
 }
 /* شرح: قائمة التنقل للمحدد #menu-toggle */
-#menu-toggle { display: none; }
+#menu-toggle {
+  display: none;
+}
 /* شرح: رأس الصفحة للمحدد .site-header .cartbtn */
-.site-header .cartbtn { background: #51425e; padding: 6px 10px; }
+.site-header .cartbtn {
+  background: #51425e;
+  padding: 6px 10px;
+}
 
 /* شرح: تنسيق العناصر وحالاتها للمحدد main */
 main {
@@ -131,7 +150,9 @@ main {
   letter-spacing: .02em;
 }
 /* شرح: تنسيق العناصر وحالاتها للمحدد .feature .eyebrow */
-.feature .eyebrow { color: #f3c988; }
+.feature .eyebrow {
+  color: #f3c988;
+}
 /* شرح: تنسيق العناصر وحالاتها للمحدد .eyebrow span */
 .eyebrow span {
   display: inline-block;
@@ -149,13 +170,29 @@ main {
   margin: 8px 0 12px;
 }
 /* شرح: تنسيق العناصر وحالاتها للمحدد .feature-description */
-.feature-description { color: #e0d7e5; max-width: 540px; margin: 0 0 22px; }
+.feature-description {
+  color: #e0d7e5;
+  max-width: 540px;
+  margin: 0 0 22px;
+}
 /* شرح: تنسيق العناصر وحالاتها للمحدد .feature-actions */
-.feature-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.feature-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
 /* شرح: الأزرار وحالاتها للمحدد .feature .btn */
-.feature .btn { background: #f0c687; color: #30243a; font-weight: 700; }
+.feature .btn {
+  background: #f0c687;
+  color: #30243a;
+  font-weight: 700;
+}
 /* شرح: الأزرار وحالاتها للمحدد .feature .btn.alt */
-.feature .btn.alt { background: transparent; color: #fff; border: 1px solid #a798b1; }
+.feature .btn.alt {
+  background: transparent;
+  color: #fff;
+  border: 1px solid #a798b1;
+}
 /* شرح: تنسيق العناصر وحالاتها للمحدد .feature-stats */
 .feature-stats {
   display: flex;
@@ -166,11 +203,21 @@ main {
   padding-top: 16px;
 }
 /* شرح: تنسيق العناصر وحالاتها للمحدد .feature-stats div */
-.feature-stats div { display: flex; flex-direction: column; }
+.feature-stats div {
+  display: flex;
+  flex-direction: column;
+}
 /* شرح: تنسيق العناصر وحالاتها للمحدد .feature-stats strong */
-.feature-stats strong { color: #f3c988; font-size: 1.4rem; line-height: 1.3; }
+.feature-stats strong {
+  color: #f3c988;
+  font-size: 1.4rem;
+  line-height: 1.3;
+}
 /* شرح: تنسيق العناصر وحالاتها للمحدد .feature-stats span */
-.feature-stats span { font-size: .8rem; color: #e0d7e5; }
+.feature-stats span {
+  font-size: .8rem;
+  color: #e0d7e5;
+}
 /* شرح: تنسيق العناصر وحالاتها للمحدد .feature-art */
 .feature-art {
   position: relative;
@@ -198,15 +245,26 @@ main {
   text-align: center;
 }
 /* شرح: تنسيق العناصر وحالاتها للمحدد .home-section */
-.home-section { margin-top: 38px; }
+.home-section {
+  margin-top: 38px;
+}
 /* شرح: تنسيق العناصر وحالاتها للمحدد .page-heading */
-.page-heading { margin-bottom: 20px; }
+.page-heading {
+  margin-bottom: 20px;
+}
 /* شرح: تنسيق العناصر وحالاتها للمحدد .page-heading h2 */
-.page-heading h2 { margin: 0; }
+.page-heading h2 {
+  margin: 0;
+}
 /* شرح: تنسيق العناصر وحالاتها للمحدد .page-heading > p:last-child */
-.page-heading > p:last-child { color: var(--muted); margin: 6px 0 0; }
+.page-heading > p:last-child {
+  color: var(--muted);
+  margin: 6px 0 0;
+}
 /* شرح: تنسيق العناصر وحالاتها للمحدد .backup-panel */
-.backup-panel { margin-bottom: 24px; }
+.backup-panel {
+  margin-bottom: 24px;
+}
 /* شرح: تنسيق العناصر وحالاتها للمحدد .section-heading */
 .section-heading {
   display: flex;
@@ -215,9 +273,17 @@ main {
   gap: 12px;
 }
 /* شرح: تنسيق العناصر وحالاتها للمحدد .section-heading h2 */
-.section-heading h2 { margin: 0; border: 0; padding: 0; }
+.section-heading h2 {
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
 /* شرح: تنسيق العناصر وحالاتها للمحدد .text-link */
-.text-link { color: var(--ac); font-weight: 700; text-decoration: none; }
+.text-link {
+  color: var(--ac);
+  font-weight: 700;
+  text-decoration: none;
+}
 /* شرح: تنسيق العناصر وحالاتها للمحدد .tiles */
 .tiles {
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -243,27 +309,52 @@ main {
   margin: 0;
 }
 /* شرح: تنسيق العناصر وحالاتها للمحدد .tile b, .tile small */
-.tile b, .tile small { display: block; }
+.tile b, .tile small {
+  display: block;
+}
 /* شرح: تنسيق العناصر وحالاتها للمحدد .tile small */
-.tile small { color: var(--muted); line-height: 1.5; }
+.tile small {
+  color: var(--muted);
+  line-height: 1.5;
+}
 /* شرح: تنسيق العناصر وحالاتها للمحدد .tile-arrow */
-.tile-arrow { margin-right: auto; color: var(--ac); }
+.tile-arrow {
+  margin-right: auto;
+  color: var(--ac);
+}
 /* شرح: بطاقات المحتوى للمحدد .card, .tile */
-.card, .tile { transition: box-shadow .18s, border-color .18s; }
+.card, .tile {
+  transition: box-shadow .18s, border-color .18s;
+}
 /* شرح: بطاقات المحتوى للمحدد .card:hover, .tile:hover */
-.card:hover, .tile:hover { box-shadow: var(--shadow); border-color: #bca9c4; }
+.card:hover, .tile:hover {
+  box-shadow: var(--shadow);
+  border-color: #bca9c4;
+}
 /* شرح: بطاقات المحتوى للمحدد .card */
-.card { background: var(--card); }
+.card {
+  background: var(--card);
+}
 /* شرح: بطاقات المحتوى للمحدد .card .art img */
-.card .art img { transition: transform .2s; }
+.card .art img {
+  transition: transform .2s;
+}
 /* شرح: بطاقات المحتوى للمحدد .card .art */
-.card .art { overflow: hidden; }
+.card .art {
+  overflow: hidden;
+}
 /* شرح: بطاقات المحتوى للمحدد .card .art:hover img */
-.card .art:hover img { transform: scale(1.035); }
+.card .art:hover img {
+  transform: scale(1.035);
+}
 /* شرح: الأزرار وحالاتها للمحدد .btn */
-.btn { border-radius: 9px; }
+.btn {
+  border-radius: 9px;
+}
 /* شرح: الأزرار وحالاتها للمحدد .btn.alt */
-.btn.alt { color: var(--ac); }
+.btn.alt {
+  color: var(--ac);
+}
 /* شرح: تنسيق العناصر وحالاتها للمحدد .bar */
 .bar {
   background: var(--card);
@@ -272,13 +363,23 @@ main {
   border-radius: 12px;
 }
 /* شرح: حقول الإدخال للمحدد input, select, textarea */
-input, select, textarea { max-width: 100%; color: var(--ink); }
+input, select, textarea {
+  max-width: 100%;
+  color: var(--ink);
+}
 /* شرح: تنسيق العناصر وحالاتها للمحدد :focus-visible */
-:focus-visible { outline: 3px solid #9a5cbd; outline-offset: 3px; }
+:focus-visible {
+  outline: 3px solid #9a5cbd;
+  outline-offset: 3px;
+}
 /* شرح: الأزرار وحالاتها للمحدد button, a, select */
-button, a, select { touch-action: manipulation; }
+button, a, select {
+  touch-action: manipulation;
+}
 /* شرح: تنسيق العناصر وحالاتها للمحدد .mb */
-.mb { box-shadow: 0 16px 50px rgb(0 0 0 / 22%); }
+.mb {
+  box-shadow: 0 16px 50px rgb(0 0 0 / 22%);
+}
 /* شرح: تذييل الصفحة للمحدد .site-footer */
 .site-footer {
   border-top: 1px solid var(--ln);
@@ -296,54 +397,111 @@ button, a, select { touch-action: manipulation; }
   gap: 12px;
 }
 /* شرح: تذييل الصفحة للمحدد .footer-inner a */
-.footer-inner a { color: var(--ac); }
+.footer-inner a {
+  color: var(--ac);
+}
 
 /* شرح: تعديل التصميم حسب حجم الشاشة */
 @media (max-width: 1050px) {
   /* شرح: رأس الصفحة للمحدد .header-inner */
-  .header-inner { flex-wrap: wrap; gap: 10px; }
+  .header-inner {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
   /* شرح: قائمة التنقل للمحدد #menu-toggle */
-  #menu-toggle { display: inline-block; margin-right: auto; }
+  #menu-toggle {
+    display: inline-block;
+    margin-right: auto;
+  }
   /* شرح: رأس الصفحة للمحدد .site-header nav */
-  .site-header nav { display: none; order: 5; flex-basis: 100%; }
+  .site-header nav {
+    display: none;
+    order: 5;
+    flex-basis: 100%;
+  }
   /* شرح: رأس الصفحة للمحدد .site-header nav.expanded */
-  .site-header nav.expanded { display: flex; }
+  .site-header nav.expanded {
+    display: flex;
+  }
   /* شرح: رأس الصفحة للمحدد .header-search input */
-  .header-search input { width: 130px; }
+  .header-search input {
+    width: 130px;
+  }
 }
 /* شرح: تعديل التصميم حسب حجم الشاشة */
 @media (max-width: 720px) {
   /* شرح: تنسيق العناصر وحالاتها للمحدد main */
-  main { padding: 18px 14px 32px; }
+  main {
+    padding: 18px 14px 32px;
+  }
   /* شرح: رأس الصفحة للمحدد .header-inner */
-  .header-inner { padding: 9px 14px; }
+  .header-inner {
+    padding: 9px 14px;
+  }
   /* شرح: تنسيق العناصر وحالاتها للمحدد .feature */
-  .feature { grid-template-columns: 1fr; gap: 20px; border-radius: 16px; }
+  .feature {
+    grid-template-columns: 1fr;
+    gap: 20px;
+    border-radius: 16px;
+  }
   /* شرح: تنسيق العناصر وحالاتها للمحدد .feature-art img */
-  .feature-art img { height: 220px; }
+  .feature-art img {
+    height: 220px;
+  }
   /* شرح: تنسيق العناصر وحالاتها للمحدد .tiles */
-  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   /* شرح: تنسيق العناصر وحالاتها للمحدد .tile */
-  .tile { flex-direction: column; align-items: start; gap: 6px; }
+  .tile {
+    flex-direction: column;
+    align-items: start;
+    gap: 6px;
+  }
   /* شرح: تنسيق العناصر وحالاتها للمحدد .tile img */
-  .tile img { width: 100%; height: 90px; flex-basis: auto; }
+  .tile img {
+    width: 100%;
+    height: 90px;
+    flex-basis: auto;
+  }
   /* شرح: تنسيق العناصر وحالاتها للمحدد .tile-arrow */
-  .tile-arrow { display: none; }
+  .tile-arrow {
+    display: none;
+  }
   /* شرح: رأس الصفحة للمحدد .header-search */
-  .header-search { order: 4; flex: 1 1 100%; }
+  .header-search {
+    order: 4;
+    flex: 1 1 100%;
+  }
   /* شرح: رأس الصفحة للمحدد .header-search input */
-  .header-search input { flex: 1; width: auto; }
+  .header-search input {
+    flex: 1;
+    width: auto;
+  }
   /* شرح: توزيع العناصر في شبكة للمحدد .grid */
-  .grid { grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: 10px; }
+  .grid {
+    grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
+    gap: 10px;
+  }
   /* شرح: تنسيق العناصر وحالاتها للمحدد .two */
-  .two { grid-template-columns: 1fr; }
+  .two {
+    grid-template-columns: 1fr;
+  }
   /* شرح: تنسيق العناصر وحالاتها للمحدد .zoom */
-  .zoom { height: 280px; }
+  .zoom {
+    height: 280px;
+  }
   /* شرح: الجداول للمحدد table */
-  table { display: block; overflow-x: auto; }
+  table {
+    display: block;
+    overflow-x: auto;
+  }
 }
 /* شرح: تعديل التصميم حسب حجم الشاشة */
 @media (prefers-reduced-motion: reduce) {
   /* شرح: تنسيق العناصر وحالاتها للمحدد *, *::before, *::after */
-  *, *::before, *::after { transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  *, *::before, *::after {
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

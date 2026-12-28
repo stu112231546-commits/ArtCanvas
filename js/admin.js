@@ -8,14 +8,14 @@ const orderStatuses = ["قيد المراجعة", "قيد التجهيز", "تم
 
 // يعرض لوحة الإدارة وأقسامها المحلية
 V.admin = () => {
-  const tab = adminTabs.some(/* يتحقق من وجود عنصر مطابق */ ([key]) => key === F.tab) ? F.tab : "stats";
+  const tab = adminTabs.some(/* يتحقق من وجود عنصر مطابق */([key]) => key === F.tab) ? F.tab : "stats";
   return `
     <div class="page-heading">
       <p class="eyebrow">إدارة البيانات</p><h2>لوحة التحكم</h2>
       <p>التعديلات محفوظة في هذا المتصفح. استخدم نسخة JSON لنقلها أو الاحتفاظ بها.</p>
     </div>
     <div class="bar" aria-label="أقسام الإدارة">
-      ${adminTabs.map(/* يحوّل كل عنصر إلى قيمة جديدة */ ([key, label]) => `<button class="btn ${tab === key ? "" : "alt"}"
+      ${adminTabs.map(/* يحوّل كل عنصر إلى قيمة جديدة */([key, label]) => `<button class="btn ${tab === key ? "" : "alt"}"
         data-a="adminTab" data-i="${key}" aria-pressed="${tab === key}">${label}</button>`).join("")}
     </div>
     <section class="admin-content">${AD[tab]()}</section>`;
@@ -26,12 +26,12 @@ act.adminTab = tab => { F.tab = tab; render(); };
 // يحسب إحصاءات الطلبات والمخزون
 AD.stats = () => {
   const revenue = DB.orders.filter(/* يحتفظ بالعناصر المطابقة للشرط */ order => order.status !== "ملغي")
-    .reduce(/* يجمع القيم في نتيجة واحدة */ (sum, order) => sum + Number(order.total), 0);
+    .reduce(/* يجمع القيم في نتيجة واحدة */(sum, order) => sum + Number(order.total), 0);
   return `
     <div class="kpi">
       ${[["الإيرادات المسجلة", m(revenue)], ["الطلبات", DB.orders.length],
-        ["الأعمال", DB.works.length], ["الفنانون", DB.artists.length]]
-        .map(/* يحوّل كل عنصر إلى قيمة جديدة */ ([label, value]) => `<div><b>${value}</b>${label}</div>`).join("")}
+    ["الأعمال", DB.works.length], ["الفنانون", DB.artists.length]]
+      .map(/* يحوّل كل عنصر إلى قيمة جديدة */([label, value]) => `<div><b>${value}</b>${label}</div>`).join("")}
     </div>
     <h3>مخزون منخفض</h3>
     <p>${DB.products.filter(/* يحتفظ بالعناصر المطابقة للشرط */ product => product.stock < 10)
@@ -81,7 +81,7 @@ AD.products = () => `
 // يعرض الطلبات وحالاتها
 AD.orders = () => DB.orders.length ? `
   <table><thead><tr><th>رقم الطلب</th><th>التاريخ</th><th>المنتجات</th><th>الإجمالي</th><th>الحالة</th></tr></thead>
-    <tbody>${DB.orders.map(/* يحوّل كل عنصر إلى قيمة جديدة */ (order, index) => `<tr><td>${esc(order.id)}</td><td>${esc(order.date)}</td>
+    <tbody>${DB.orders.map(/* يحوّل كل عنصر إلى قيمة جديدة */(order, index) => `<tr><td>${esc(order.id)}</td><td>${esc(order.date)}</td>
       <td>${order.items.map(/* يحوّل كل عنصر إلى قيمة جديدة */ item => `${esc(item.name)} × ${Number(item.q)}`).join("، ")}</td>
       <td>${m(order.total)}</td><td><select aria-label="حالة الطلب" data-order="${index}">
         ${orderStatuses.map(/* يحوّل كل عنصر إلى قيمة جديدة */ status => `<option ${order.status === status ? "selected" : ""}>${status}</option>`).join("")}
@@ -119,7 +119,7 @@ document.addEventListener("change", /* يعالج الحدث عند وقوعه *
     const value = Number(input.value);
     if (!product || !["price", "stock"].includes(input.dataset.field)) return;
     if (!input.value || !Number.isFinite(value) || value < 0 ||
-        (input.dataset.field === "stock" && !Number.isInteger(value))) {
+      (input.dataset.field === "stock" && !Number.isInteger(value))) {
       input.value = product[input.dataset.field];
       return;
     }

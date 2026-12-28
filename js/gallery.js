@@ -113,5 +113,5 @@ act.card = id => {
     </head><body><h1>${esc(work.title)}</h1>${image}<h3>${esc(work.artist)} · ${Number(work.year)}</h3>
     <p>${esc(work.cat)} · ${esc(work.school)}</p><small>ArtCanvas</small></body></html>`);
   printWindow.document.close();
-  setTimeout(/* ينفّذ الإجراء بعد المهلة */ () => printWindow.print(), 400);
+  setTimeout(/* ينفّذ الإجراء بعد المهلة */() => printWindow.print(), 400);
 };

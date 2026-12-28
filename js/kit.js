@@ -11,13 +11,13 @@ function buildKit() {
   );
   for (const category of new Set(candidates.map(/* يحوّل كل عنصر إلى قيمة جديدة ضمن buildKit */ product => product.cat))) {
     const best = candidates.filter(/* يحتفظ بالعناصر المطابقة للشرط ضمن buildKit */ product => product.cat === category && product.price <= remaining)
-      .sort(/* يقارن العناصر لترتيبها ضمن buildKit */ (a, b) => b.rate - a.rate || a.price - b.price)[0];
+      .sort(/* يقارن العناصر لترتيبها ضمن buildKit */(a, b) => b.rate - a.rate || a.price - b.price)[0];
     if (best) { selected.push(best); remaining -= best.price; }
   }
   suggestedKit = selected.map(/* يحوّل كل عنصر إلى قيمة جديدة ضمن buildKit */ product => product.id);
   if (!selected.length) return "<p>جرّب زيادة الميزانية أو تغيير الاختيارات.</p>";
   return `<div class="grid">${selected.map(pc).join("")}</div>
-    <h3>مجموع الحزمة: ${m(selected.reduce(/* يجمع القيم في نتيجة واحدة ضمن buildKit */ (sum, product) => sum + product.price, 0))}</h3>
+    <h3>مجموع الحزمة: ${m(selected.reduce(/* يجمع القيم في نتيجة واحدة ضمن buildKit */(sum, product) => sum + product.price, 0))}</h3>
     <button class="btn" data-a="kitadd">أضف الحزمة للسلة</button>`;
 }
 // يعرض أسئلة مستشار الأدوات ونتيجته

@@ -38,7 +38,7 @@ V.community = () => `
 
 // يقرأ الصورة ويصغّرها قبل حفظها محليًا
 function readPostImage(file) {
-  return new Promise(/* يدير اكتمال العملية غير المتزامنة ضمن readPostImage */ (resolve, reject) => {
+  return new Promise(/* يدير اكتمال العملية غير المتزامنة ضمن readPostImage */(resolve, reject) => {
     if (!file || !["image/jpeg", "image/png", "image/webp"].includes(file.type) || file.size > 8 * 1024 * 1024) {
       reject(new Error("اختر صورة JPG أو PNG أو WebP بحجم لا يتجاوز 8 ميغابايت."));
       return;

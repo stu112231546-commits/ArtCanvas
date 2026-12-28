@@ -5,7 +5,7 @@ function render() {
   const page = document.body.dataset.page;
   const view = Object.hasOwn(V, page) ? V[page] : V.home;
   $("#app").innerHTML = view();
-  $("#cb").textContent = Object.values(DB.cart).reduce(/* يجمع القيم في نتيجة واحدة ضمن render */ (sum, quantity) => sum + Number(quantity), 0);
+  $("#cb").textContent = Object.values(DB.cart).reduce(/* يجمع القيم في نتيجة واحدة ضمن render */(sum, quantity) => sum + Number(quantity), 0);
 }
 
 document.addEventListener("click", /* يعالج الحدث عند وقوعه */ event => {
