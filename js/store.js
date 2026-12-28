@@ -92,20 +92,32 @@ act.qty = value => {
 // يزيل المنتج من السلة
 act.removeItem = id => { delete DB.cart[id]; save(); render(); };
 // يسجل طلبًا تجريبيًا ويحدّث المخزون
-act.buy = () => {
-  const items = Object.entries(DB.cart).map(/* يحوّل كل عنصر إلى قيمة جديدة */([id, quantity]) => {
+act.buy = async () => {
+  const items = Object.entries(DB.cart).map(([id, quantity]) => {
     const product = Pr(id);
     return product && Number.isInteger(quantity) && quantity > 0
       ? { id: Number(id), name: product.name, q: quantity, price: product.price } : null;
   });
   if (!items.length) return;
-  if (items.some(/* يتحقق من وجود عنصر مطابق */ item => !item || item.q > Pr(item.id).stock)) return toast("راجع الكميات المتاحة في السلة");
-  if (!confirm("هل تريد تسجيل الطلب التجريبي؟")) return;
-  items.forEach(/* ينفّذ الإجراء لكل عنصر */ item => { Pr(item.id).stock -= item.q; });
-  DB.orders.unshift({
+  if (items.some(item => !item || item.q > Pr(item.id).stock)) return toast("الكمية المطلوبة غير متاحة");
+  if (!confirm("هل تريد إتمام الطلب؟")) return;
+  let order = {
     id: "ORD-" + Date.now(), date: new Date().toLocaleDateString("ar"),
-    items, total: items.reduce(/* يجمع القيم في نتيجة واحدة */(sum, item) => sum + item.price * item.q, 0), status: "قيد المراجعة"
-  });
+    items, total: items.reduce((sum, item) => sum + item.price * item.q, 0), status: "قيد المراجعة"
+  };
+  // يسجل الخادم الطلبات عند فتح المتجر من عنوان الخادم المحلي.
+  if (location.origin === "http://127.0.0.1:4173") {
+    try {
+      const response = await fetch("/orders", {
+        method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ items })
+      });
+      if (!response.ok) return toast("تعذر تسجيل الطلب. تحقق من الكمية.");
+      order = await response.json();
+    } catch { return toast("تعذر الاتصال بخادم الطلبات المحلي."); }
+  }
+  items.forEach(item => { Pr(item.id).stock -= item.q; });
+  DB.orders.unshift(order);
   DB.cart = {};
   save(); render(); toast("تم تسجيل الطلب");
 };

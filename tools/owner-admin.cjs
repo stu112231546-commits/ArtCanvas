@@ -3,6 +3,7 @@ const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
 const crypto = require("node:crypto");
+const { readOrders, createOrder, changeStatus } = require("./local-orders.cjs");
 
 const root = path.resolve(__dirname, "..");
 const randomKey = () => crypto.randomBytes(32).toString("hex");
@@ -10,6 +11,16 @@ function sameKey(a, b) {
   const x = Buffer.from(String(a || ""));
   const y = Buffer.from(String(b || ""));
   return x.length === y.length && crypto.timingSafeEqual(x, y);
+}
+function readOwnerKey(directory) {
+  try {
+    const pin = fs.readFileSync(path.join(directory, ".owner-pin"), "utf8").trim();
+    if (!/^\d{5,12}$/.test(pin)) throw new Error("رمز المالك يجب أن يتكون من 5 إلى 12 رقمًا.");
+    return pin;
+  } catch (error) {
+    if (error.code !== "ENOENT") throw error;
+    return randomKey();
+  }
 }
 function ownerPage(directory) {
   const html = fs.readFileSync(path.join(directory, "index.html"), "utf8");
@@ -73,7 +84,7 @@ function createOwnerServer({ directory = root, key = randomKey() } = {}) {
       req.on("end", () => callback(Buffer.concat(chunks).toString("utf8")));
     }
     if (route === "/login" && req.method === "GET") {
-      return send(200, '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><title>دخول المالك</title><h1>دخول المالك</h1><p>أدخل المفتاح الظاهر في نافذة تشغيل اللوحة.</p><form method="post" action="/login"><input type="password" name="key" required autocomplete="off"><button>دخول</button></form></html>', "text/html; charset=utf-8");
+      return send(200, '<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>دخول المالك</title><style>body{font:18px Tahoma,Arial;background:#f7f4ee;color:#282437}main{max-width:360px;margin:12vh auto;background:white;padding:24px;border-radius:14px}input,button{font:inherit;padding:10px;margin:6px 0;width:100%;box-sizing:border-box}button{background:#603b71;color:white;border:0;border-radius:8px;cursor:pointer}</style><main><h1>دخول المالك</h1><p>أدخل رمز الإدارة الخاص بك.</p><form method="post" action="/login"><label for="key">رمز الدخول</label><input id="key" type="password" name="key" required autocomplete="current-password"><button>دخول</button></form></main></html>', "text/html; charset=utf-8");
     }
     if (route === "/login" && req.method === "POST") {
       if (Date.now() > reset) { attempts = 0; reset = Date.now() + 60000; }
@@ -89,6 +100,27 @@ function createOwnerServer({ directory = root, key = randomKey() } = {}) {
       session = ""; expires = 0;
       res.setHeader("Set-Cookie", "owner_session=; HttpOnly; SameSite=Strict; Path=/; Max-Age=0");
       return redirect("/login");
+    }
+    if (route === "/orders" && req.method === "GET") {
+      if (!authenticated) return send(401, "سجل الدخول أولًا");
+      try { return send(200, JSON.stringify(readOrders(directory)), "application/json; charset=utf-8"); }
+      catch { return send(500, "تعذر قراءة الطلبات"); }
+    }
+    if (route === "/orders" && req.method === "POST") {
+      return readBody(body => {
+        try { send(201, JSON.stringify(createOrder(directory, JSON.parse(body))), "application/json; charset=utf-8"); }
+        catch { send(400, "تعذر تسجيل الطلب أو أن الكمية غير متاحة"); }
+      });
+    }
+    if (route === "/orders/status" && req.method === "POST") {
+      if (!authenticated) return send(401, "سجل الدخول أولًا");
+      return readBody(body => {
+        try {
+          const { id, status } = JSON.parse(body);
+          changeStatus(directory, id, status);
+          send(200, "تم تحديث الطلب");
+        } catch { send(400, "تعذر تحديث الطلب"); }
+      });
     }
     if (route === "/publish" && req.method === "POST") {
       if (!authenticated) return send(401, "سجل الدخول أولًا");
@@ -112,13 +144,13 @@ function createOwnerServer({ directory = root, key = randomKey() } = {}) {
   return server;
 }
 if (require.main === module) {
-  const key = randomKey();
+  const key = readOwnerKey(root);
   const server = createOwnerServer({ key });
   server.listen(4173, "127.0.0.1", () => {
     console.log("لوحة المالك: http://127.0.0.1:4173/login");
-    console.log("مفتاح الدخول لهذه الجلسة: " + key);
-    console.log("لا تشارك المفتاح. أوقف اللوحة باستخدام Ctrl+C.");
+    if (!fs.existsSync(path.join(root, ".owner-pin"))) console.log("مفتاح هذه الجلسة: " + key);
+    console.log("أدخل رمز المالك المحلي. أوقف اللوحة باستخدام Ctrl+C.");
   });
   server.on("error", error => { console.error(error.message); process.exitCode = 1; });
 }
-module.exports = { createOwnerServer, ownerPage, saveCatalog };
+module.exports = { createOwnerServer, ownerPage, saveCatalog, readOwnerKey };

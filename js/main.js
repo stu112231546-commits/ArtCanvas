@@ -14,3 +14,12 @@ if (menuButton && navigation) {
   });
 }
 render();
+
+// حدّث العرض عند تغير بيانات الموقع في تبويب آخر من المتصفح نفسه.
+if (typeof window.addEventListener === "function") {
+  window.addEventListener("storage", event => {
+    if (event.key !== LS && event.key !== null) return;
+    DB = loadData();
+    render();
+  });
+}

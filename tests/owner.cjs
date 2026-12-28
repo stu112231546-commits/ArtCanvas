@@ -8,7 +8,7 @@ async function main() {
   const root = path.resolve(__dirname, "..");
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), "artcanvas-owner-test-"));
   fs.mkdirSync(path.join(temp, "js"));
-  for (const file of ["index.html", "js/data.js", "artcanvas-data.json"]) {
+  for (const file of ["index.html", "js/data.js", "js/admin.js", "artcanvas-data.json"]) {
     fs.copyFileSync(path.join(root, file), path.join(temp, file));
   }
   const server = createOwnerServer({ directory: temp, key: "test-key" });
@@ -28,6 +28,18 @@ async function main() {
     assert.equal(login.status, 303);
     const cookie = login.headers.get("set-cookie").split(";")[0];
     assert.match(await (await request("/owner", { headers: { Cookie: cookie } })).text(), /data-page="admin"/);
+    assert.equal((await request("/orders")).status, 401);
+    const product = JSON.parse(fs.readFileSync(path.join(temp, "artcanvas-data.json"), "utf8")).products.find(p => p.stock > 0);
+    const submitted = await request("/orders", post(JSON.stringify({ items: [{ id: product.id, q: 1 }] })));
+    assert.equal(submitted.status, 201);
+    const order = await submitted.json();
+    assert.equal(order.total, product.price);
+    const statusList = JSON.parse(fs.readFileSync(path.join(temp, "js/admin.js"), "utf8").match(/const orderStatuses = (\[[^;]+\]);/)[1]);
+    const update = JSON.stringify({ id: order.id, status: statusList[1] });
+    assert.equal((await request("/orders/status", post(update))).status, 401);
+    assert.equal((await request("/orders/status", post(update, cookie))).status, 200);
+    const orders = await (await request("/orders", { headers: { Cookie: cookie } })).json();
+    assert.equal(orders[0].status, statusList[1]);
     assert.equal((await request("/publish", post('{"works":[],"artists":[],"products":[]}', cookie))).status, 200);
     assert.deepEqual(JSON.parse(fs.readFileSync(path.join(temp, "artcanvas-data.json"), "utf8")).works, []);
     assert.equal((await request("/logout", post("", cookie))).status, 303);

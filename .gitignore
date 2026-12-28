@@ -1,0 +1,4 @@
+# رمز دخول المالك محلي على الجهاز ولا يُرفع إلى GitHub.
+.owner-pin
+.owner-orders.json
+.owner-orders.json.tmp
